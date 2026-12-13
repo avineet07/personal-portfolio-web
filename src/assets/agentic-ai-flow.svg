@@ -1,111 +1,246 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 420" width="100%" height="100%">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 720" width="100%" height="100%">
   <defs>
-    <linearGradient id="bgAgentic" x1="0" y1="0" x2="1" y2="1">
+    <linearGradient id="bgCanvas" x1="0" y1="0" x2="1" y2="1">
       <stop offset="0%" stop-color="#0b1220"/>
-      <stop offset="100%" stop-color="#131c2e"/>
+      <stop offset="100%" stop-color="#111a2e"/>
     </linearGradient>
-    <pattern id="gridAgentic" width="40" height="40" patternUnits="userSpaceOnUse">
-      <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#ffffff" stroke-opacity="0.03" stroke-width="1"/>
+    <pattern id="bgGrid" width="32" height="32" patternUnits="userSpaceOnUse">
+      <path d="M 32 0 L 0 0 0 32" fill="none" stroke="#ffffff" stroke-opacity="0.025" stroke-width="1"/>
     </pattern>
-    <marker id="arwAgentic" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+    <marker id="arrCyan" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
       <path d="M 0 0 L 10 5 L 0 10 z" fill="#38bdf8"/>
     </marker>
-    <filter id="shadowAgentic" x="-20%" y="-20%" width="140%" height="140%">
-      <feDropShadow dx="0" dy="4" stdDeviation="6" flood-color="#000000" flood-opacity="0.45"/>
+    <marker id="arrIndigo" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#818cf8"/>
+    </marker>
+    <marker id="arrAmber" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#fbbf24"/>
+    </marker>
+    <marker id="arrEmerald" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#34d399"/>
+    </marker>
+    <marker id="arrRose" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#fb7185"/>
+    </marker>
+    <filter id="cardShadow" x="-10%" y="-10%" width="120%" height="120%">
+      <feDropShadow dx="0" dy="4" stdDeviation="6" flood-color="#000000" flood-opacity="0.4"/>
     </filter>
   </defs>
 
-  <rect width="800" height="420" rx="12" fill="url(#bgAgentic)"/>
-  <rect width="800" height="420" rx="12" fill="url(#gridAgentic)"/>
+  <!-- Canvas -->
+  <rect width="960" height="720" rx="14" fill="url(#bgCanvas)"/>
+  <rect width="960" height="720" rx="14" fill="url(#bgGrid)"/>
 
-  <!-- Title -->
-  <rect x="50" y="30" width="128" height="30" rx="6" fill="#3b82f6" opacity="0.15"/>
-  <text x="65" y="50" fill="#93c5fd" font-family="'Outfit', sans-serif" font-weight="600" font-size="12" letter-spacing="1.5">AGENTIC AI</text>
-  <text x="50" y="90" fill="#ffffff" font-family="'Outfit', sans-serif" font-weight="700" font-size="20">Multi-Agent Workflow with Human-in-the-Loop</text>
+  <!-- Header -->
+  <text x="32" y="38" fill="#ffffff" font-family="'Inter', system-ui, sans-serif" font-weight="700" font-size="19">Enterprise Voice Agentic Architecture — Three-Layer Decoupled Design</text>
+  <text x="32" y="58" fill="#94a3b8" font-family="'Inter', system-ui, sans-serif" font-size="11.5">Cascaded Sub-Second Execution (&lt;850ms Budget) · Telephony &amp; Barge-In · Cyclic LangGraph + Hybrid RAG · Redis Memory Plane</text>
 
-  <!-- 1. Input -->
-  <g transform="translate(50, 110)" filter="url(#shadowAgentic)">
-    <rect width="120" height="170" rx="10" fill="#1e293b" stroke="#3b82f6" stroke-width="1.5"/>
-    <rect x="12" y="12" width="76" height="20" rx="4" fill="#3b82f6" opacity="0.15"/>
-    <text x="18" y="26" fill="#93c5fd" font-family="'Inter', sans-serif" font-size="9" font-weight="600" letter-spacing="0.8">INPUT</text>
-    <circle cx="60" cy="58" r="15" fill="#3b82f6" opacity="0.15"/>
-    <circle cx="60" cy="58" r="5.5" fill="#60a5fa"/>
-    <text x="14" y="100" fill="#f8fafc" font-family="'Inter', sans-serif" font-weight="600" font-size="12.5">User Input</text>
-    <text x="14" y="122" fill="#94a3b8" font-family="'Inter', sans-serif" font-size="10">Voice / Chat API</text>
-    <text x="14" y="138" fill="#94a3b8" font-family="'Inter', sans-serif" font-size="10">Intent &amp; Context</text>
+  <!-- ======================================================================= -->
+  <!-- LAYER 1: VOICE & TELEPHONY LAYER (y: 74 to 232)                         -->
+  <!-- ======================================================================= -->
+  <g transform="translate(28, 74)">
+    <rect width="904" height="156" rx="12" fill="#0f1d32" fill-opacity="0.8" stroke="#0284c7" stroke-width="1.5"/>
+    <rect x="14" y="10" width="248" height="22" rx="5" fill="#0284c7" fill-opacity="0.22"/>
+    <text x="24" y="25" fill="#38bdf8" font-family="'Inter', system-ui, sans-serif" font-weight="700" font-size="10.5" letter-spacing="1.1">LAYER 1 · VOICE &amp; TELEPHONY PLANE</text>
+    <text x="276" y="25" fill="#7dd3fc" font-family="'Inter', system-ui, sans-serif" font-size="10.5">ep1-realtime-tts · ep2-telephony-bridge</text>
+
+    <!-- Box 1: Telephony Bridge -->
+    <g transform="translate(16, 42)" filter="url(#cardShadow)">
+      <rect width="160" height="98" rx="8" fill="#17253d" stroke="#38bdf8" stroke-width="1.2"/>
+      <text x="12" y="22" fill="#f8fafc" font-family="'Inter', sans-serif" font-weight="700" font-size="12">SIP / WebSocket Bridge</text>
+      <text x="12" y="40" fill="#94a3b8" font-family="'Inter', sans-serif" font-size="10">• 8kHz μ-law ↔ PCM16</text>
+      <text x="12" y="55" fill="#94a3b8" font-family="'Inter', sans-serif" font-size="10">• Jitter Buffer (30-50ms)</text>
+      <text x="12" y="70" fill="#94a3b8" font-family="'Inter', sans-serif" font-size="10">• Warm SIP Transfer</text>
+      <text x="12" y="85" fill="#38bdf8" font-family="'Inter', sans-serif" font-weight="600" font-size="9.5">X-Session-ID Context</text>
+    </g>
+
+    <path d="M 178 91 L 198 91" stroke="#38bdf8" stroke-width="1.8" marker-end="url(#arrCyan)"/>
+
+    <!-- Box 2: AEC + Dynamic VAD -->
+    <g transform="translate(202, 42)" filter="url(#cardShadow)">
+      <rect width="180" height="98" rx="8" fill="#17253d" stroke="#38bdf8" stroke-width="1.2"/>
+      <text x="12" y="22" fill="#f8fafc" font-family="'Inter', sans-serif" font-weight="700" font-size="12">AEC &amp; Dynamic VAD</text>
+      <text x="12" y="40" fill="#94a3b8" font-family="'Inter', sans-serif" font-size="10">• Echo Suppression (≥0.72)</text>
+      <text x="12" y="55" fill="#94a3b8" font-family="'Inter', sans-serif" font-size="10">• Rolling Ref Frame Buffer</text>
+      <text x="12" y="70" fill="#94a3b8" font-family="'Inter', sans-serif" font-size="10">• 400ms Yes/No Endpointing</text>
+      <text x="12" y="85" fill="#38bdf8" font-family="'Inter', sans-serif" font-weight="600" font-size="9.5">1000ms PIN / ZIP Timeout</text>
+    </g>
+
+    <path d="M 384 91 L 404 91" stroke="#38bdf8" stroke-width="1.8" marker-end="url(#arrCyan)"/>
+
+    <!-- Box 3: Streaming STT -->
+    <g transform="translate(408, 42)" filter="url(#cardShadow)">
+      <rect width="152" height="98" rx="8" fill="#17253d" stroke="#38bdf8" stroke-width="1.2"/>
+      <text x="12" y="22" fill="#f8fafc" font-family="'Inter', sans-serif" font-weight="700" font-size="12">Streaming STT</text>
+      <text x="12" y="40" fill="#94a3b8" font-family="'Inter', sans-serif" font-size="10">• 150-250ms Streaming ASR</text>
+      <text x="12" y="55" fill="#94a3b8" font-family="'Inter', sans-serif" font-size="10">• Appliance Term Boost</text>
+      <text x="12" y="70" fill="#94a3b8" font-family="'Inter', sans-serif" font-size="10">• Regex Digit Validation</text>
+      <text x="12" y="85" fill="#38bdf8" font-family="'Inter', sans-serif" font-weight="600" font-size="9.5">Error Code Extraction</text>
+    </g>
+
+    <!-- Box 4: Barge-In Interceptor -->
+    <g transform="translate(578, 42)" filter="url(#cardShadow)">
+      <rect width="152" height="98" rx="8" fill="#2a1622" stroke="#fb7185" stroke-width="1.4"/>
+      <text x="12" y="22" fill="#fda4af" font-family="'Inter', sans-serif" font-weight="700" font-size="12">Barge-In Handler</text>
+      <text x="12" y="40" fill="#e2e8f0" font-family="'Inter', sans-serif" font-size="10">• Overlap Timestamp Gate</text>
+      <text x="12" y="55" fill="#e2e8f0" font-family="'Inter', sans-serif" font-size="10">• &lt;30ms CLEAR_BUFFER</text>
+      <text x="12" y="70" fill="#e2e8f0" font-family="'Inter', sans-serif" font-size="10">• Cancel in_flight_tts[]</text>
+      <text x="12" y="85" fill="#fb7185" font-family="'Inter', sans-serif" font-weight="600" font-size="9.5">Trigger Rollback Event</text>
+    </g>
+
+    <!-- Box 5: Speculative TTS -->
+    <g transform="translate(746, 42)" filter="url(#cardShadow)">
+      <rect width="144" height="98" rx="8" fill="#17253d" stroke="#38bdf8" stroke-width="1.2"/>
+      <text x="12" y="22" fill="#f8fafc" font-family="'Inter', sans-serif" font-weight="700" font-size="12">Speculative TTS</text>
+      <text x="12" y="40" fill="#94a3b8" font-family="'Inter', sans-serif" font-size="10">• Chunk Scheduler</text>
+      <text x="12" y="55" fill="#94a3b8" font-family="'Inter', sans-serif" font-size="10">• Sentence Flush ([.!?])</text>
+      <text x="12" y="70" fill="#94a3b8" font-family="'Inter', sans-serif" font-size="10">• SSML Digit Conditioning</text>
+      <text x="12" y="85" fill="#38bdf8" font-family="'Inter', sans-serif" font-weight="600" font-size="9.5">100-150ms TTFA Stream</text>
+    </g>
   </g>
 
-  <path d="M 178 195 L 192 195" stroke="#38bdf8" stroke-width="2" marker-end="url(#arwAgentic)"/>
+  <!-- Cross-Layer Arrows: Layer 1 <-> Layer 2 -->
+  <path d="M 484 214 L 484 260" stroke="#38bdf8" stroke-width="2" marker-end="url(#arrCyan)"/>
+  <text x="390" y="248" fill="#7dd3fc" font-family="'Inter', sans-serif" font-weight="600" font-size="9.5">Verified Transcript</text>
 
-  <!-- 2. Router -->
-  <g transform="translate(195, 110)" filter="url(#shadowAgentic)">
-    <rect width="120" height="170" rx="10" fill="#1e293b" stroke="#3b82f6" stroke-width="1.5"/>
-    <rect x="12" y="12" width="76" height="20" rx="4" fill="#3b82f6" opacity="0.15"/>
-    <text x="18" y="26" fill="#93c5fd" font-family="'Inter', sans-serif" font-size="9" font-weight="600" letter-spacing="0.8">ROUTER</text>
-    <path d="M 60 43 L 73 58 L 60 73 L 47 58 Z" fill="none" stroke="#60a5fa" stroke-width="2"/>
-    <circle cx="60" cy="58" r="4" fill="#93c5fd"/>
-    <text x="14" y="100" fill="#f8fafc" font-family="'Inter', sans-serif" font-weight="600" font-size="12.5">Intent Classifier</text>
-    <text x="14" y="122" fill="#94a3b8" font-family="'Inter', sans-serif" font-size="10">Conditional Routing</text>
-    <text x="14" y="138" fill="#94a3b8" font-family="'Inter', sans-serif" font-size="10">Low Token Overhead</text>
+  <path d="M 678 260 L 678 216" stroke="#fb7185" stroke-width="2" stroke-dasharray="4,3" marker-end="url(#arrRose)"/>
+  <text x="580" y="248" fill="#fda4af" font-family="'Inter', sans-serif" font-weight="600" font-size="9.5">Barge-In Interrupt</text>
+
+  <path d="M 846 260 L 846 216" stroke="#38bdf8" stroke-width="2" marker-end="url(#arrCyan)"/>
+  <text x="752" y="248" fill="#7dd3fc" font-family="'Inter', sans-serif" font-weight="600" font-size="9.5">Speculative Tokens</text>
+
+  <!-- ======================================================================= -->
+  <!-- LAYER 2: GRAPH & COGNITIVE ORCHESTRATION LAYER (y: 262 to 512)          -->
+  <!-- ======================================================================= -->
+  <g transform="translate(28, 262)">
+    <rect width="904" height="248" rx="12" fill="#161633" fill-opacity="0.88" stroke="#6366f1" stroke-width="1.5"/>
+    <rect x="14" y="10" width="290" height="22" rx="5" fill="#6366f1" fill-opacity="0.22"/>
+    <text x="24" y="25" fill="#a5b4fc" font-family="'Inter', system-ui, sans-serif" font-weight="700" font-size="10.5" letter-spacing="1.1">LAYER 2 · LANGGRAPH ORCHESTRATION PLANE</text>
+    <text x="316" y="25" fill="#c7d2fe" font-family="'Inter', system-ui, sans-serif" font-size="10.5">ep4-langgraph-orchestration · StateGraph + Pydantic v2</text>
+
+    <!-- Sub-card 1: Auth + Intent Supervisor -->
+    <g transform="translate(16, 42)" filter="url(#cardShadow)">
+      <rect width="175" height="190" rx="8" fill="#1e2246" stroke="#818cf8" stroke-width="1.2"/>
+      <rect x="10" y="10" width="95" height="18" rx="4" fill="#6366f1" fill-opacity="0.25"/>
+      <text x="16" y="22" fill="#c7d2fe" font-family="'Inter', sans-serif" font-weight="700" font-size="9">ENTRY &amp; ROUTING</text>
+      <text x="12" y="46" fill="#ffffff" font-family="'Inter', sans-serif" font-weight="700" font-size="11.5">Auth &amp; Supervisor</text>
+      <text x="12" y="65" fill="#cbd5e1" font-family="'Inter', sans-serif" font-size="9.5">1. Customer Auth (PIN loop)</text>
+      <text x="12" y="80" fill="#cbd5e1" font-family="'Inter', sans-serif" font-size="9.5">2. Pydantic Contract Gate</text>
+      <text x="12" y="95" fill="#cbd5e1" font-family="'Inter', sans-serif" font-size="9.5">3. classify_intent() Router</text>
+      <line x1="12" y1="108" x2="162" y2="108" stroke="#4f46e5" stroke-width="1" stroke-opacity="0.5"/>
+      <text x="12" y="124" fill="#a5b4fc" font-family="'Inter', sans-serif" font-weight="600" font-size="9.5">4 Operational Intents:</text>
+      <text x="12" y="140" fill="#94a3b8" font-family="'Inter', sans-serif" font-size="9.5">• Schedule Repair (Core)</text>
+      <text x="12" y="154" fill="#94a3b8" font-family="'Inter', sans-serif" font-size="9.5">• DIY Self-Help (Hybrid RAG)</text>
+      <text x="12" y="168" fill="#94a3b8" font-family="'Inter', sans-serif" font-size="9.5">• Warranty Plans · Enquiry</text>
+    </g>
+
+    <path d="M 193 115 L 214 115" stroke="#818cf8" stroke-width="1.8" marker-end="url(#arrIndigo)"/>
+    <path d="M 193 165 L 214 165" stroke="#818cf8" stroke-width="1.8" marker-end="url(#arrIndigo)"/>
+
+    <!-- Sub-card 2A (Top Center): Schedule Repair Cyclic Subgraph -->
+    <g transform="translate(218, 42)" filter="url(#cardShadow)">
+      <rect width="340" height="92" rx="8" fill="#1b2a38" stroke="#34d399" stroke-width="1.2"/>
+      <text x="12" y="20" fill="#6ee7b7" font-family="'Inter', sans-serif" font-weight="700" font-size="11">Schedule Repair Cyclic Flow (Nodes &amp; Routers)</text>
+      <text x="12" y="38" fill="#e2e8f0" font-family="'Inter', sans-serif" font-size="9.5">Appliance &amp; Skillset Mapping → ZIP Entry &amp; Address Confirm Loop</text>
+      <text x="12" y="54" fill="#e2e8f0" font-family="'Inter', sans-serif" font-size="9.5">→ Tool Call: GANTT Schedule API (Skill Code + Custom Day/Time)</text>
+      <text x="12" y="70" fill="#fcd34d" font-family="'Inter', sans-serif" font-weight="600" font-size="9.5">→ Soft-Lock Hold (120s) + Confirm Slot Loop / Day Fallback Cycle</text>
+    </g>
+
+    <!-- Sub-card 2B (Bottom Center): DIY Hybrid RAG Architecture -->
+    <g transform="translate(218, 142)" filter="url(#cardShadow)">
+      <rect width="340" height="90" rx="8" fill="#1e2246" stroke="#a78bfa" stroke-width="1.2"/>
+      <text x="12" y="20" fill="#ddd6fe" font-family="'Inter', sans-serif" font-weight="700" font-size="11">DIY Branch · Hybrid RAG Engine (95%+ Recall@5)</text>
+      <text x="12" y="38" fill="#e2e8f0" font-family="'Inter', sans-serif" font-size="9.5">• Dense Vector: BAAI General Embeddings (BGE) Semantic Search</text>
+      <text x="12" y="54" fill="#e2e8f0" font-family="'Inter', sans-serif" font-size="9.5">• Sparse Lexical: BM25 Exact Error Code &amp; Model Matching</text>
+      <text x="12" y="70" fill="#c4b5fd" font-family="'Inter', sans-serif" font-weight="600" font-size="9.5">• Fused via Reciprocal Rank Fusion (RRF) → Cross-Encoder Rerank</text>
+    </g>
+
+    <path d="M 560 88 L 582 88" stroke="#fbbf24" stroke-width="1.8" marker-end="url(#arrAmber)"/>
+    <path d="M 560 186 L 748 186" stroke="#818cf8" stroke-width="1.8" marker-end="url(#arrIndigo)"/>
+
+    <!-- Sub-card 3: HITL Breakpoint + WOM Commit -->
+    <g transform="translate(586, 42)" filter="url(#cardShadow)">
+      <rect width="152" height="114" rx="8" fill="#2b2116" stroke="#f59e0b" stroke-width="1.4"/>
+      <rect x="10" y="10" width="90" height="17" rx="4" fill="#f59e0b" fill-opacity="0.22"/>
+      <text x="16" y="22" fill="#fcd34d" font-family="'Inter', sans-serif" font-weight="700" font-size="9">HITL &amp; BOOKING</text>
+      <text x="10" y="44" fill="#fef3c7" font-family="'Inter', sans-serif" font-weight="700" font-size="11">interrupt_before</text>
+      <text x="10" y="60" fill="#e2e8f0" font-family="'Inter', sans-serif" font-size="9.5">• Policy / Auth Pause</text>
+      <text x="10" y="75" fill="#e2e8f0" font-family="'Inter', sans-serif" font-size="9.5">• Idempotent WOM Write</text>
+      <text x="10" y="90" fill="#fcd34d" font-family="'Inter', sans-serif" font-weight="600" font-size="9.5">POST /wom/orders</text>
+      <text x="10" y="105" fill="#94a3b8" font-family="'Inter', sans-serif" font-size="9">Hard ACID Dispatch Commit</text>
+    </g>
+
+    <path d="M 740 98 L 758 98" stroke="#818cf8" stroke-width="1.8" marker-end="url(#arrIndigo)"/>
+
+    <!-- Sub-card 4: Async Eval + 5 Outcomes -->
+    <g transform="translate(762, 42)" filter="url(#cardShadow)">
+      <rect width="128" height="190" rx="8" fill="#1e2246" stroke="#818cf8" stroke-width="1.2"/>
+      <text x="10" y="22" fill="#c7d2fe" font-family="'Inter', sans-serif" font-weight="700" font-size="11">Call Evaluator</text>
+      <text x="10" y="37" fill="#94a3b8" font-family="'Inter', sans-serif" font-size="9">Azure OpenAI o3-mini</text>
+      <line x1="10" y1="46" x2="118" y2="46" stroke="#4f46e5" stroke-width="1" stroke-opacity="0.5"/>
+      <text x="10" y="62" fill="#a5b4fc" font-family="'Inter', sans-serif" font-weight="600" font-size="9.5">5 Outcome Labels:</text>
+      <text x="10" y="80" fill="#6ee7b7" font-family="'Inter', sans-serif" font-size="9">1. Repair Scheduled</text>
+      <text x="10" y="98" fill="#6ee7b7" font-family="'Inter', sans-serif" font-size="9">2. Customer Satisfied</text>
+      <text x="10" y="116" fill="#fcd34d" font-family="'Inter', sans-serif" font-size="9">3. Customer Drop Off</text>
+      <text x="10" y="134" fill="#fda4af" font-family="'Inter', sans-serif" font-size="9">4. Tool Call Error</text>
+      <text x="10" y="152" fill="#fda4af" font-family="'Inter', sans-serif" font-size="9">5. Bot Hallucination</text>
+      <text x="10" y="176" fill="#94a3b8" font-family="'Inter', sans-serif" font-size="8.5">→ Async Kafka/SQS</text>
+    </g>
   </g>
 
-  <path d="M 318 195 L 332 195" stroke="#38bdf8" stroke-width="2" marker-end="url(#arwAgentic)"/>
+  <!-- Cross-Layer Arrows: Layer 2 <-> Layer 3 -->
+  <path d="M 145 508 L 145 548" stroke="#34d399" stroke-width="2" marker-end="url(#arrEmerald)" marker-start="url(#arrEmerald)"/>
+  <text x="155" y="534" fill="#6ee7b7" font-family="'Inter', sans-serif" font-weight="600" font-size="9.5">HSET / HGET Checkpoints &amp; Time Travel</text>
 
-  <!-- 3. Workers -->
-  <g transform="translate(340, 110)" filter="url(#shadowAgentic)">
-    <rect width="120" height="170" rx="10" fill="#1e293b" stroke="#3b82f6" stroke-width="1.5"/>
-    <rect x="12" y="12" width="76" height="20" rx="4" fill="#3b82f6" opacity="0.15"/>
-    <text x="18" y="26" fill="#93c5fd" font-family="'Inter', sans-serif" font-size="9" font-weight="600" letter-spacing="0.8">WORKERS</text>
-    <circle cx="50" cy="58" r="6" fill="#60a5fa" opacity="0.35"/>
-    <circle cx="70" cy="58" r="6" fill="#60a5fa" opacity="0.35"/>
-    <path d="M 56 58 L 64 58" stroke="#60a5fa" stroke-width="2"/>
-    <text x="14" y="100" fill="#f8fafc" font-family="'Inter', sans-serif" font-weight="600" font-size="12.5">Specialized Agents</text>
-    <text x="14" y="122" fill="#94a3b8" font-family="'Inter', sans-serif" font-size="10">Tool &amp; Policy Agents</text>
-    <text x="14" y="138" fill="#94a3b8" font-family="'Inter', sans-serif" font-size="10">Parallel Execution</text>
-  </g>
+  <path d="M 416 508 L 416 548" stroke="#34d399" stroke-width="2" marker-end="url(#arrEmerald)" marker-start="url(#arrEmerald)"/>
+  <text x="426" y="534" fill="#6ee7b7" font-family="'Inter', sans-serif" font-weight="600" font-size="9.5">Hybrid Index &amp; Semantic Cache</text>
 
-  <path d="M 468 195 L 482 195" stroke="#38bdf8" stroke-width="2" marker-end="url(#arwAgentic)"/>
+  <path d="M 692 508 L 692 548" stroke="#34d399" stroke-width="2" marker-end="url(#arrEmerald)" marker-start="url(#arrEmerald)"/>
+  <text x="702" y="534" fill="#6ee7b7" font-family="'Inter', sans-serif" font-weight="600" font-size="9.5">120s Soft-Lock &amp; Audit Events</text>
 
-  <!-- 4. HITL gate -->
-  <g transform="translate(490, 110)" filter="url(#shadowAgentic)">
-    <rect width="120" height="170" rx="10" fill="#1e293b" stroke="#f59e0b" stroke-width="1.5"/>
-    <rect x="12" y="12" width="76" height="20" rx="4" fill="#f59e0b" opacity="0.15"/>
-    <text x="18" y="26" fill="#fcd34d" font-family="'Inter', sans-serif" font-size="9" font-weight="600" letter-spacing="0.8">HITL GATE</text>
-    <path d="M 60 44 L 74 48 L 74 62 L 60 70 L 46 62 L 46 48 Z" fill="none" stroke="#fbbf24" stroke-width="2"/>
-    <text x="14" y="100" fill="#f8fafc" font-family="'Inter', sans-serif" font-weight="600" font-size="12.5">Human Approval</text>
-    <text x="14" y="122" fill="#94a3b8" font-family="'Inter', sans-serif" font-size="10">Safety Boundary</text>
-    <text x="14" y="138" fill="#94a3b8" font-family="'Inter', sans-serif" font-size="10">Operator Sign-off</text>
-  </g>
+  <!-- ======================================================================= -->
+  <!-- LAYER 3: MEMORY, CHECKPOINTING & CACHE LAYER (y: 550 to 698)            -->
+  <!-- ======================================================================= -->
+  <g transform="translate(28, 550)">
+    <rect width="904" height="146" rx="12" fill="#0d2320" fill-opacity="0.88" stroke="#10b981" stroke-width="1.5"/>
+    <rect x="14" y="10" width="286" height="22" rx="5" fill="#10b981" fill-opacity="0.22"/>
+    <text x="24" y="25" fill="#34d399" font-family="'Inter', system-ui, sans-serif" font-weight="700" font-size="10.5" letter-spacing="1.1">LAYER 3 · MEMORY, STATE &amp; CACHE PLANE</text>
+    <text x="312" y="25" fill="#6ee7b7" font-family="'Inter', system-ui, sans-serif" font-size="10.5">RedisCheckpointer · SemanticCache · Hybrid Knowledge Indexes</text>
 
-  <path d="M 618 195 L 632 195" stroke="#38bdf8" stroke-width="2" marker-end="url(#arwAgentic)"/>
+    <!-- Memory Box 1: Redis Checkpointer -->
+    <g transform="translate(16, 42)" filter="url(#cardShadow)">
+      <rect width="212" height="90" rx="8" fill="#122d29" stroke="#34d399" stroke-width="1.2"/>
+      <text x="12" y="22" fill="#f8fafc" font-family="'Inter', sans-serif" font-weight="700" font-size="11.5">RedisCheckpointer (&lt;2ms TCP)</text>
+      <text x="12" y="40" fill="#94a3b8" font-family="'Inter', sans-serif" font-size="9.5">• HSET voice_state:{thread_id}</text>
+      <text x="12" y="55" fill="#94a3b8" font-family="'Inter', sans-serif" font-size="9.5">• EXPIRE TTL + Rollback Snapshots</text>
+      <text x="12" y="70" fill="#6ee7b7" font-family="'Inter', sans-serif" font-weight="600" font-size="9.5">Time Travel · Barge-In Resume</text>
+    </g>
 
-  <!-- 5. Output -->
-  <g transform="translate(640, 110)" filter="url(#shadowAgentic)">
-    <rect width="120" height="170" rx="10" fill="#1e293b" stroke="#3b82f6" stroke-width="1.5"/>
-    <rect x="12" y="12" width="76" height="20" rx="4" fill="#3b82f6" opacity="0.15"/>
-    <text x="18" y="26" fill="#93c5fd" font-family="'Inter', sans-serif" font-size="9" font-weight="600" letter-spacing="0.8">OUTPUT</text>
-    <path d="M 46 63 L 58 58 L 68 65 L 74 60 L 66 60 L 60 66 L 54 60 Z" fill="#60a5fa"/>
-    <text x="14" y="100" fill="#f8fafc" font-family="'Inter', sans-serif" font-weight="600" font-size="12.5">Verified Action</text>
-    <text x="14" y="122" fill="#94a3b8" font-family="'Inter', sans-serif" font-size="10">Evaluated &amp; Logged</text>
-    <text x="14" y="138" fill="#94a3b8" font-family="'Inter', sans-serif" font-size="10">Zero False Actions</text>
-  </g>
+    <!-- Memory Box 2: Semantic Cache -->
+    <g transform="translate(240, 42)" filter="url(#cardShadow)">
+      <rect width="206" height="90" rx="8" fill="#122d29" stroke="#34d399" stroke-width="1.2"/>
+      <text x="12" y="22" fill="#f8fafc" font-family="'Inter', sans-serif" font-weight="700" font-size="11.5">SemanticCache (Redis Hash)</text>
+      <text x="12" y="40" fill="#94a3b8" font-family="'Inter', sans-serif" font-size="9.5">• Query Embedding Cosine Sim</text>
+      <text x="12" y="55" fill="#94a3b8" font-family="'Inter', sans-serif" font-size="9.5">• Gate Threshold ≥ 0.82 Hit</text>
+      <text x="12" y="70" fill="#6ee7b7" font-family="'Inter', sans-serif" font-weight="600" font-size="9.5">-35% Token Spend · 0ms LLM Skip</text>
+    </g>
 
-  <!-- Bottom metric pills -->
-  <g transform="translate(50, 335)">
-    <rect width="160" height="50" rx="8" fill="#111827" stroke="#334155" stroke-width="1"/>
-    <text x="15" y="24" fill="#38bdf8" font-family="'Inter', sans-serif" font-weight="700" font-size="15">-35%</text>
-    <text x="15" y="40" fill="#94a3b8" font-family="'Inter', sans-serif" font-size="11">Token Consumption</text>
+    <!-- Memory Box 3: Hybrid RAG Knowledge Store -->
+    <g transform="translate(458, 42)" filter="url(#cardShadow)">
+      <rect width="218" height="90" rx="8" fill="#122d29" stroke="#34d399" stroke-width="1.2"/>
+      <text x="12" y="22" fill="#f8fafc" font-family="'Inter', sans-serif" font-weight="700" font-size="11.5">Hybrid RAG Appliance Corpus</text>
+      <text x="12" y="40" fill="#94a3b8" font-family="'Inter', sans-serif" font-size="9.5">• BGE Dense Service Manuals</text>
+      <text x="12" y="55" fill="#94a3b8" font-family="'Inter', sans-serif" font-size="9.5">• BM25 Fault Code Inverted Index</text>
+      <text x="12" y="70" fill="#6ee7b7" font-family="'Inter', sans-serif" font-weight="600" font-size="9.5">RRF + Cross-Encoder Top-5 Context</text>
+    </g>
 
-    <rect x="200" y="0" width="160" height="50" rx="8" fill="#111827" stroke="#334155" stroke-width="1"/>
-    <text x="215" y="24" fill="#fbbf24" font-family="'Inter', sans-serif" font-weight="700" font-size="15">0% Errors</text>
-    <text x="215" y="40" fill="#94a3b8" font-family="'Inter', sans-serif" font-size="11">Human-in-the-Loop Safe</text>
-
-    <rect x="350" y="0" width="160" height="50" rx="8" fill="#111827" stroke="#334155" stroke-width="1"/>
-    <text x="365" y="24" fill="#a78bfa" font-family="'Inter', sans-serif" font-weight="700" font-size="15">+10% Lift</text>
-    <text x="365" y="40" fill="#94a3b8" font-family="'Inter', sans-serif" font-size="11">Evaluator Accuracy</text>
-
-    <rect x="500" y="0" width="160" height="50" rx="8" fill="#111827" stroke="#334155" stroke-width="1"/>
-    <text x="515" y="24" fill="#34d399" font-family="'Inter', sans-serif" font-weight="700" font-size="15">100% Traced</text>
-    <text x="515" y="40" fill="#94a3b8" font-family="'Inter', sans-serif" font-size="11">Run-level Observability</text>
+    <!-- Memory Box 4: Slot Locks & Enterprise Sync -->
+    <g transform="translate(688, 42)" filter="url(#cardShadow)">
+      <rect width="202" height="90" rx="8" fill="#122d29" stroke="#34d399" stroke-width="1.2"/>
+      <text x="12" y="22" fill="#f8fafc" font-family="'Inter', sans-serif" font-weight="700" font-size="11.5">Slot Locks &amp; Audit Sink</text>
+      <text x="12" y="40" fill="#94a3b8" font-family="'Inter', sans-serif" font-size="9.5">• softlock:{token} (120s TTL)</text>
+      <text x="12" y="55" fill="#94a3b8" font-family="'Inter', sans-serif" font-size="9.5">• GANTT &amp; WOM REST Connectors</text>
+      <text x="12" y="70" fill="#6ee7b7" font-family="'Inter', sans-serif" font-weight="600" font-size="9.5">Kafka / SQS → Snowflake Logs</text>
+    </g>
   </g>
 </svg>
