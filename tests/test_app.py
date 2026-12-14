@@ -138,12 +138,26 @@ class TestPortfolioApp(unittest.TestCase):
         css_res = self.client.get('/templates/css/styles.css')
         self.assertEqual(css_res.status_code, 200)
         self.assertIn(b"plus jakarta sans", css_res.data.lower())
+        self.assertIn(b".dr-toc-sidebar", css_res.data)
+        self.assertIn(b".dr-search-bar", css_res.data)
         css_res.close()
 
         js_res = self.client.get('/templates/js/detail-reader.js')
         self.assertEqual(js_res.status_code, 200)
         self.assertIn(b"DetailReader", js_res.data)
+        self.assertIn(b"Reset Zoom", js_res.data)
+        self.assertIn(b"dr-search-bar", js_res.data)
+        self.assertIn(b"dr-toc-sidebar", js_res.data)
+        self.assertNotIn(b">Reset<", js_res.data)
         js_res.close()
+
+    def test_reader_controls_in_server_modal(self):
+        response = self.client.get('/?page=projects&post=aws-smart-proxy')
+        self.assertEqual(response.status_code, 200)
+        self.assertIn(b">Reset Zoom</button>", response.data)
+        self.assertIn(b"server-search-bar", response.data)
+        self.assertIn(b"server-toc-sidebar", response.data)
+        self.assertIn(b"DetailReader.attachEnhancements", response.data)
 
 
 if __name__ == "__main__":

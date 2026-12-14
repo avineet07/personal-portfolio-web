@@ -20,7 +20,7 @@
     rel="stylesheet">
 
   <!-- Core Stylesheet -->
-  <link rel="stylesheet" href="/templates/css/styles.css?v=20261110_4">
+  <link rel="stylesheet" href="/templates/css/styles.css?v=20261214_1">
 
   <!-- Mermaid.js for diagram rendering -->
   <script src="https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.min.js" defer></script>
@@ -43,7 +43,7 @@
   </style>
 
   <!-- Detail Reader Module -->
-  <script src="/templates/js/detail-reader.js?v=20261110_5"></script>
+  <script src="/templates/js/detail-reader.js?v=20261214_1"></script>
   <script>
     // Static host query parameter fallback (?page=work -> /work.html)
     (function () {
@@ -149,46 +149,83 @@
                   <span class="dr-zoom-label server-zoom-label">100%</span>
                   <button class="dr-zoom-btn server-zoom-in" title="Zoom in (+)" aria-label="Zoom in">+</button>
                   <button class="dr-zoom-btn server-zoom-fit" title="Reset zoom (0)"
-                    aria-label="Reset zoom">Reset</button>
+                    aria-label="Reset zoom">Reset Zoom</button>
+                  <button class="dr-zoom-btn dr-search-toggle-btn server-search-toggle-btn" title="Search in article (Ctrl/Cmd+F)"
+                    aria-label="Search in article" aria-expanded="false">🔍 Search</button>
                   <button class="dr-zoom-btn dr-fullscreen-btn server-fullscreen-btn" title="Toggle full screen (F)"
                     aria-label="Toggle full screen">⤢ Fullscreen</button>
                   <a href="?page={{ state_view or 'projects' }}" class="detail-reader-close" title="Close (Escape)"
                     aria-label="Close">&times;</a>
                 </div>
-                <div class="detail-reader-scroll" id="server-modal-scroll">
-                  <div class="detail-reader-content" id="server-modal-content">
-                    <h1 class="dr-title">{{ active_blog.title }}</h1>
-                    <div class="dr-subtitle" style="margin-bottom:1rem;">
-                      <span class="dr-category-badge" style="margin-right:0.6rem;margin-bottom:0;">{{ active_blog.topic
-                        }}</span>
-                      {{ active_blog.date }} &bull; {{ active_blog.readTime }}
-                    </div>
-                    <div class="dr-tags">
-                      {% for tag in active_blog.tags %}
-                      <span class="dr-tag">#{{ tag }}</span>
-                      {% endfor %}
-                    </div>
-                    <div class="dr-article">
-                      {{ active_blog.content | safe }}
+                <div class="dr-search-bar server-search-bar" role="search" aria-label="Search within article">
+                  <input type="search" class="dr-search-input server-search-input"
+                    placeholder="Search in article (Enter: next, Shift+Enter: prev)" aria-label="Search in article" />
+                  <span class="dr-search-count server-search-count" aria-live="polite">0 / 0</span>
+                  <button type="button" class="dr-zoom-btn dr-search-prev server-search-prev" title="Previous match (Shift+Enter)"
+                    aria-label="Previous match">↑</button>
+                  <button type="button" class="dr-zoom-btn dr-search-next server-search-next" title="Next match (Enter)"
+                    aria-label="Next match">↓</button>
+                  <button type="button" class="dr-zoom-btn dr-search-close server-search-close" title="Close search (Esc)"
+                    aria-label="Close search">&times;</button>
+                </div>
+                <div class="detail-reader-body">
+                  <aside class="dr-toc-sidebar server-toc-sidebar" aria-label="Table of contents">
+                    <div class="dr-toc-header"><span class="dr-toc-title">On This Page</span></div>
+                    <nav class="dr-toc-nav server-toc-nav" aria-label="Article sections"></nav>
+                  </aside>
+                  <div class="detail-reader-scroll" id="server-modal-scroll">
+                    <div class="detail-reader-content" id="server-modal-content">
+                      <h1 class="dr-title">{{ active_blog.title }}</h1>
+                      <div class="dr-subtitle" style="margin-bottom:1rem;">
+                        <span class="dr-category-badge" style="margin-right:0.6rem;margin-bottom:0;">{{ active_blog.topic
+                          }}</span>
+                        {{ active_blog.date }} &bull; {{ active_blog.readTime }}
+                      </div>
+                      <div class="dr-tags">
+                        {% for tag in active_blog.tags %}
+                        <span class="dr-tag">#{{ tag }}</span>
+                        {% endfor %}
+                      </div>
+                      <div class="dr-article">
+                        {{ active_blog.content | safe }}
+                      </div>
                     </div>
                   </div>
                 </div>
               </div>
             </div>
             <script>
-        // Wire zoom & fullscreen for server-rendered modal view
+        // Wire zoom, fullscreen, TOC & search for server-rendered modal view
         document.addEventListener('DOMContentLoaded', function () {
           var wrapper = document.getElementById('server-modal-wrapper');
+          var scrollArea = document.getElementById('server-modal-scroll');
           var content = document.getElementById('server-modal-content');
           var label = document.querySelector('.server-zoom-label');
           var fsBtn = document.querySelector('.server-fullscreen-btn');
           var zoomLevel = 100;
           var isFs = false;
 
+          var enhanced = (typeof DetailReader !== 'undefined' && DetailReader.attachEnhancements && wrapper)
+            ? DetailReader.attachEnhancements({
+                wrapper: wrapper,
+                content: content,
+                scrollArea: scrollArea,
+                sidebar: wrapper.querySelector('.server-toc-sidebar'),
+                tocNav: wrapper.querySelector('.server-toc-nav'),
+                searchBar: wrapper.querySelector('.server-search-bar'),
+                searchInput: wrapper.querySelector('.server-search-input'),
+                countEl: wrapper.querySelector('.server-search-count'),
+                prevBtn: wrapper.querySelector('.server-search-prev'),
+                nextBtn: wrapper.querySelector('.server-search-next'),
+                closeBtn: wrapper.querySelector('.server-search-close'),
+                toggleBtn: wrapper.querySelector('.server-search-toggle-btn')
+              })
+            : null;
+
           function applyZoom() {
             if (content) {
               content.style.transform = 'scale(' + (zoomLevel / 100) + ')';
-              content.style.transformOrigin = 'top center';
+              content.style.transformOrigin = zoomLevel > 100 ? 'top left' : 'top center';
             }
             if (label) label.textContent = zoomLevel + '%';
           }
@@ -224,9 +261,27 @@
 
           document.addEventListener('keydown', function (e) {
             if (!wrapper) return;
+            var lb = document.getElementById('lightbox-root');
+            if (lb && lb.classList.contains('active')) return;
+            if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'f') {
+              e.preventDefault();
+              e.stopPropagation();
+              if (enhanced && enhanced.search) enhanced.search.open();
+              return;
+            }
             if (e.key === 'Escape') {
+              if (enhanced && enhanced.search && enhanced.search.isOpen()) {
+                e.preventDefault();
+                enhanced.search.close();
+                return;
+              }
               window.location.href = '?page={{ state_view or "projects" }}';
-            } else if (e.key === '+' || e.key === '=') {
+              return;
+            }
+            if (enhanced && enhanced.isEditableTarget && enhanced.isEditableTarget(document.activeElement)) {
+              return;
+            }
+            if (e.key === '+' || e.key === '=') {
               zoomLevel = Math.min(200, zoomLevel + 10);
               applyZoom();
             } else if (e.key === '-' || e.key === '_') {
@@ -237,8 +292,11 @@
               applyZoom();
             } else if (e.key === 'f' || e.key === 'F') {
               toggleFullscreen();
+            } else if (e.key === '/') {
+              e.preventDefault();
+              if (enhanced && enhanced.search) enhanced.search.open();
             }
-          });
+          }, true);
         });
             </script>
             {% endif %}
@@ -283,7 +341,10 @@
 
           // Close on Escape key
           document.addEventListener('keydown', function (e) {
-            if (e.key === 'Escape') closeLightbox();
+            if (e.key === 'Escape' && overlay.classList.contains('active')) {
+              e.stopPropagation();
+              closeLightbox();
+            }
           });
 
           // Delegate clicks on images inside the blog article body
